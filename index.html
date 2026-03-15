@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LaundryPro - Professional Laundry Services</title>
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="nav-section">
+        <div class="logo-container">
+            
+                <h1 style="color: white;">LaundryPro</h1>
+            
+        </div>
+        <div class="nav-items-container">
+        <ul class="nav-items-list">
+            <li class="nav-items"><a href="#home">Home</a></li>
+            <li class="nav-items"><a href="#services">Services</a></li>
+            <li class="nav-items"><a href="#about">About Us</a></li>
+            <li class="nav-items"><a href="#contact">Contact Us</a></li>
+        </ul>
+        </div>
+        <div class="user-info-container">
+            
+                <h3 style="color: white;" class="user">USER NAME</h3>
+            
+        </div>
+
+    </nav>
+
+     <section id="home" class="hero-section">
+        <div class="hero-container">
+            <div class="hero-left">
+                <h2 class="hero-title">Your Laundry, Our Responsibility</h2>
+                <p class="hero-description">
+                    Experience premium laundry services with fast turnaround and professional care. 
+                    We ensure your clothes are cleaned with the utmost attention to detail.
+                </p>
+                <button class="btn btn-primary" onclick="scrollToBooking()">Book a Service Today</button>
+            </div>
+            <div class="hero-right">
+                <img src="https://images.pexels.com/photos/4700411/pexels-photo-4700411.jpeg" alt="Laundry Services" class="hero-image">
+            </div>
+        </div>
+    </section>
+
+     <section class="service-overview">
+        <div class="overview-container">
+            <h1>Our Achievements</h1>
+        </div>
+        <div class="overview-container">
+            <div class="overview-card">
+                <h3>15+</h3>
+                <p>Laundry Services</p>
+            </div>
+            <div class="overview-card">
+                <h3>240+</h3>
+                <p>Happy Customers</p>
+            </div>
+            <div class="overview-card">
+                <h3>2+</h3>
+                <p>Years of Experience</p>
+            </div>
+        </div>
+    </section>
+    <script src="script.js"></script>
+
+     <!-- Services Section -->
+    <section id="services" class="services-section">
+       
+        <div class="services-container">
+            
+            <div class="services-box">
+                 <h2>Our Services</h2>
+                 <p>Click on the Add To cart button to add the services to your cart</p>
+                
+                <div class="service-card" >
+                    <div>
+                    <h3>Regular Wash</h3>
+                    <!-- <p>Standard cleaning for everyday clothes</p> -->
+                    <p class="price">$5.99</p>
+                    </div>
+                    <div>
+                    <button class="btn btn-secondary" data-service="Regular Wash" data-price="5.99" onclick="toggleCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="service-card" >
+                    <div>
+                    <h3>Dry Cleaning</h3>
+                    <!-- <p>Delicate fabrics with professional care</p> -->
+                    <p class="price">$12.99</p>
+                    </div>
+                    <div>
+                    <button class="btn btn-secondary" data-service="Dry Cleaning" data-price="12.99" onclick="toggleCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div>
+                    <h3>Ironing Service</h3>
+                    <!-- <p>Professional pressing and folding</p> -->
+                    <p class="price">$3.99</p>
+                    </div>
+                    <div>
+                    <button class="btn btn-secondary" data-service="Ironing Service" data-price="3.99" onclick="toggleCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="service-card" >
+                    <div>
+                    <h3>Stain Removal</h3>
+                    <!-- <p>Specialized treatment for stubborn stains</p> -->
+                    <p class="price">$8.99</p>
+                    </div>
+                    <div>
+                    <button class="btn btn-secondary" data-service="Stain Removal" data-price="8.99" onclick="toggleCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div>
+                    <h3>Express Service</h3>
+                    <!-- <p>Same-day laundry on select items</p> -->
+                    <p class="price">$15.99</p>
+                    </div>
+                    <div>
+                    <button class="btn btn-secondary" data-service="Express Service" data-price="15.99" onclick="toggleCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+                <div class="service-card" >
+                    <div>
+                    <h3>Bulk Discount</h3>
+                    <!-- <p>20% off for orders over $50</p> -->
+                    <p class="price">$20.99</p>
+                    </div>
+                    <div>
+                    <button class="btn btn-secondary" data-service="Bulk Discount" data-price="20.99" onclick="toggleCart(this)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="booking-section">
+                <!-- Booking Section -->
+                <!-- <section id="booking" class="booking-section"> -->
+                    <div class="booking-container">
+                        <h2>Added Items</h2>
+                        
+                        <!-- Cart Display -->
+                        <div class="cart-section">
+                            <h3>Your Cart</h3>
+                            <div id="cartItems" class="cart-items">
+                                <p>No items in cart</p>
+                            </div>
+                            <div class="cart-total">
+                                <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                            </div>
+                            <button class="btn btn-danger" onclick="clearCart()">Clear Cart</button>
+                        </div>
+
+                    </div>
+                    <div>
+                        <form id="bookingForm" class="booking-form">
+                            <h3>Booking Details</h3>
+                            
+                            <div class="form-group">
+                                <label for="customerName">Full Name:</label>
+                                <input type="text" id="customerName" name="customerName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerEmail">Email Address:</label>
+                                <input type="email" id="customerEmail" name="customerEmail" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="customerPhone">Phone Number:</label>
+                                <input type="tel" id="customerPhone" name="customerPhone" required>
+                            </div>
+                             <button type="submit" class="btn btn-primary">Book Now</button>
+                        </form>
+                    </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+<footer>
+  <div class="footer-services">
+    <div class="service">
+        <img src="https://img.freepik.com/premium-photo/colorful-fabric-burst-washing-machine-ad-emphasizes-modern-laundry-innovation-creative-design_251376-10856.jpg?w=360" alt="">
+      <h3>Premium Services</h3>
+      <p>Elevate your wardrobe with our meticulous dry cleaning, ensuring garments look and feel as good as new.</p>
+    </div>
+    <div class="service">
+        <img src="data:image/jpeg;base64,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" alt="">
+      <h3>Quick Support</h3>
+      <p>We're committed to providing prompt solutions to ensure your experience is smooth and worry-free.</p>
+    </div>
+    <div class="service">
+        <img src="data:image/png;base64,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" alt="">
+        <h3>Hassle Free Delivery</h3>
+      <p>Enjoy seamless service with our convenient pickup and delivery options, tailored to your schedule.</p>
+    </div>
+    <div class="service">
+        <img src="data:image/jpeg;base64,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" alt="">
+      <h3>Affordable Prices</h3>
+      <p>Experience exceptional care without breaking the bank - our affordable prices make laundry day stress-free.</p>
+    </div>
+  </div>
+
+  <div class="newsletter">
+    <h2>Subscribe to our newsletter.</h2>
+    <form>
+      <input type="text" placeholder="Full name" required>
+      <input type="email" placeholder="Email" required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+
+  <div class="footer-bottom" id="contact">
+    <div class="footer-about">
+      <h3>LaundryPro</h3>
+      <p>we believe your clothes deserve the best care. We are a premier laundry and dry-cleaning service dedicated to delivering impeccably clean, crisp garments right to your doorstep.</p>
+    </div>
+    <div class="footer-links">
+      <h3>Important Links</h3>
+      <ul>
+        <li><a href="#">About us</a></li>
+        <li><a href="#">Contact us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of use</a></li>
+        <li><a href="#">Refund Policy</a></li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h3>Contact</h3>
+      <p>mail@site.com</p>
+      <p>+91 91234 56780</p>
+      <h3>Follow Us</h3>
+      <div class="social-icons">
+        <a href="#">Instagram</a>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">YouTube</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
